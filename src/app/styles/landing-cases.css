@@ -831,7 +831,7 @@ img.theme-image--dark {
   }
 }
 
-/* ---------- отзывы с Профи.ру: две карточки ---------- */
+/* ---------- отзывы с Профи.ру: адаптивная сетка ---------- */
 
 .reviews-grid {
   display: grid;
@@ -840,11 +840,18 @@ img.theme-image--dark {
 }
 
 @media (min-width: 769px) {
-  .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reviews-grid > :first-child { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1100px) {
+  .reviews-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .reviews-grid > :first-child { grid-column: auto; }
 }
 
 /* Карточка как у кейсов: та же рамка, скругление и фон. */
 .review-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -855,11 +862,11 @@ img.theme-image--dark {
   border-radius: var(--radius-lg);
 }
 
-.review-card__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.review-card__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .review-card__date { font-size: var(--text-sm); color: var(--text-secondary); }
 .review-card__name { font-family: var(--font-display); font-weight: 700; font-size: var(--text-card-title); line-height: var(--leading-snug); }
 .review-card__tag { font-size: var(--text-sm); color: var(--text-secondary); }
-.review-card__text { margin: var(--space-2) 0 0; font-size: var(--text-body); color: var(--text-secondary); }
+.review-card__text { margin: var(--space-2) 0 0; font-size: var(--text-body); color: var(--text-secondary); white-space: pre-line; overflow-wrap: anywhere; }
 
 .review-card__stars { display: inline-flex; gap: 2px; font-size: 22px; line-height: 1; }
 
