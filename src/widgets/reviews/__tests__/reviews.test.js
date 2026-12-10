@@ -41,13 +41,16 @@ test('переключатель включен, ссылки нет: блока
   assert.equal(render({ profileUrl: '', enabled: true }), '')
 })
 
-test('ссылка и переключатель: заголовок, две карточки отзывов (Андрей первым) и ссылка на Профи.ру в новой вкладке', () => {
+test('ссылка и переключатель: заголовок, три карточки отзывов (новый отзыв первым) и ссылка на Профи.ру в новой вкладке', () => {
   const html = render({ profileUrl: url, enabled: true })
   assert.match(html, /Эти отзывы клиенты оставили на Профи\.ру/)
   assert.equal(html.includes('Яндекс Карт'), false)
   assert.equal(html.includes('<iframe'), false)
   assert.equal(html.includes('<img'), false)
-  assert.equal((html.match(/class="review-card"/g) || []).length, 2)
+  assert.equal((html.match(/class="review-card"/g) || []).length, 3)
+  assert.match(html, /20 ноября 2026/)
+  assert.ok(html.indexOf('зарядных станций') < html.indexOf('Андрей Барс Консалт'))
+  assert.match(html, /За первый месяц мы получили две целевые заявки/)
   assert.ok(html.indexOf('Андрей Барс Консалт') < html.indexOf('Артем'))
   assert.equal(html.includes('Настройка Яндекс.Директ'), false)
   assert.equal(html.includes('Стоимость работ'), false)
