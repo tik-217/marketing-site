@@ -30,7 +30,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.VITE_TELEGRAM_CHAT_ID }}
       - name: Install FTP client
         run: sudo apt-get update && sudo apt-get install -y lftp
-      - name: Deploy over FTPS
+      - name: Verify Beget site directory (read-only)
         env:
           FTP_SERVER: ${{ vars.FTP_SERVER || 'tigran2e.beget.tech' }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
@@ -42,7 +42,10 @@ jobs:
           : "${FTP_USERNAME:?FTP_USERNAME is required}"
           : "${LFTP_PASSWORD:?FTP_PASSWORD is required}"
           : "${FTP_SERVER_DIR:?FTP_SERVER_DIR is required}"
-          lftp -c "
+          curl --fail --silent --show-error --max-time 20 https://gabulyan-tigran.ru/ -o "$RUNNER_TEMP/public-index.html"
+          for candidate_dir in "$FTP_SERVER_DIR" 'gabulyan-tigran.ru/public_html/' './'; do
+            rm -f "$RUNNER_TEMP/ftp-index.html"
+            if lftp -c "
             set cmd:fail-exit yes
             set net:timeout 30
             set net:max-retries 2
@@ -54,7 +57,13 @@ jobs:
             set ssl:check-hostname yes
             set ftp:list-options -a
             open --user \"$FTP_USERNAME\" --env-password \"ftp://$FTP_SERVER:21\"
-            cd \"$FTP_SERVER_DIR\"
-            mirror --reverse --transfer-all --no-perms --verbose ./dist/ ./
+            cd \"$candidate_dir\"
+            get index.html -o \"$RUNNER_TEMP/ftp-index.html\"
             bye
-          "
+            " && cmp -s "$RUNNER_TEMP/public-index.html" "$RUNNER_TEMP/ftp-index.html"; then
+              echo "Verified site directory: $candidate_dir"
+              exit 0
+            fi
+          done
+          echo "No candidate directory matched the live site" >&2
+          exit 1
