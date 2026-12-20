@@ -39,12 +39,25 @@ jobs:
           SSH_HOST_KEY: ${{ vars.SSH_HOST_KEY }}
         run: |
           set -eu
+          : "${FTP_SERVER:?FTP_SERVER is required}"
+          : "${FTP_USERNAME:?FTP_USERNAME is required}"
+          : "${SSHPASS:?FTP_PASSWORD is required}"
           : "${FTP_SERVER_DIR:?FTP_SERVER_DIR is required}"
           : "${SSH_HOST_KEY:?SSH_HOST_KEY is required}"
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
           printf '%s %s\n' "$FTP_SERVER" "$SSH_HOST_KEY" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
+
+          echo "Checking SSH authentication and remote rsync"
+          sshpass -e ssh -v -T \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            -o ConnectTimeout=15 -o NumberOfPasswordPrompts=1 \
+            -o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive,password \
+            "${FTP_USERNAME}@${FTP_SERVER}" \
+            'echo "SSH authentication and command execution OK"; command -v rsync || { echo "Remote rsync is unavailable" >&2; exit 1; }'
+
+          echo "Uploading production build"
           sshpass -e rsync -rz --delay-updates \
-            -e 'ssh -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts' \
+            -e 'ssh -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts -o ConnectTimeout=15 -o NumberOfPasswordPrompts=1 -o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive,password' \
             ./dist/ "${FTP_USERNAME}@${FTP_SERVER}:${FTP_SERVER_DIR}"
