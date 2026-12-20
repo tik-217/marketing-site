@@ -222,13 +222,6 @@ export function BankrotstvoPage() {
         <Header />
         <main>
           <Hero />
-          <CasesBlock />
-          <Reviews id="reviews" />
-          <Situations />
-          <Price />
-          <Process />
-          <Who />
-          <Faq />
           <Audit
             id="audit"
             pageName="/bankrotstvo"
@@ -238,6 +231,13 @@ export function BankrotstvoPage() {
               lead: 'Бесплатно рассчитаю приемлемую стоимость заявки и ориентир по бюджету на данных Яндекса.',
             }}
           />
+          <Reviews id="reviews" />
+          <CasesBlock />
+          <Situations />
+          <Price />
+          <Process />
+          <Who />
+          <Faq />
         </main>
         <Footer
           chat={{ href: contacts.bankruptcyChatUrl, label: contacts.bankruptcyCtaLabel, source: 's-bankrotstvo-footer' }}
