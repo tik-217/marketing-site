@@ -32,35 +32,39 @@ jobs:
           VITE_AUDIT_MODE: live
           TELEGRAM_BOT_TOKEN: ${{ secrets.VITE_TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.VITE_TELEGRAM_CHAT_ID }}
-      - name: Install FTP client
-        run: sudo apt-get update && sudo apt-get install -y lftp
       - name: Deploy over FTPS
         timeout-minutes: 15
         env:
           FTP_SERVER: ${{ vars.FTP_SERVER || 'tigran2e.beget.tech' }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_SERVER_DIR: ${{ vars.BEGET_SITE_DIR || './' }}
         run: |
           set -eu
           : "${FTP_SERVER:?FTP_SERVER is required}"
           : "${FTP_USERNAME:?FTP_USERNAME is required}"
-          : "${LFTP_PASSWORD:?FTP_PASSWORD is required}"
+          : "${FTP_PASSWORD:?FTP_PASSWORD is required}"
           : "${FTP_SERVER_DIR:?FTP_SERVER_DIR is required}"
-          lftp -c "
-            set cmd:fail-exit yes
-            set net:timeout 30
-            set net:max-retries 2
-            set ftp:ssl-force yes
-            set ftp:ssl-auth TLS
-            set ftp:ssl-protect-data yes
-            set ftp:ssl-protect-list yes
-            set ssl:verify-certificate yes
-            set ssl:check-hostname yes
-            set ftp:list-options -a
-            open --user \"$FTP_USERNAME\" --env-password \"ftp://$FTP_SERVER:21\"
-            cd \"$FTP_SERVER_DIR\"
-            mirror --reverse --ignore-time --no-perms --parallel=3 --verbose ./dist/assets/ ./assets/
-            mirror --reverse --transfer-all --no-perms --parallel=3 --exclude-glob assets/ --verbose ./dist/ ./
-            bye
-          "
+          base_url="ftp://${FTP_SERVER}:21/${FTP_SERVER_DIR%/}"
+
+          upload() {
+            file="$1"
+            relative_path="${file#dist/}"
+            remote_dir="$(dirname "$relative_path")"
+            remote_name="$(basename "$relative_path")"
+            temp_name=".upload-${remote_name}"
+            echo "Uploading $relative_path"
+            curl --silent --show-error --ssl-reqd --disable-epsv \
+              --connect-timeout 15 --max-time 90 --retry 1 \
+              --user "$FTP_USERNAME:$FTP_PASSWORD" --ftp-create-dirs \
+              --upload-file "$file" "$base_url/$remote_dir/$temp_name" \
+              --quote "-RNFR $temp_name" --quote "-RNTO $remote_name"
+          }
+
+          for file in dist/assets/*.js; do upload "$file"; done
+          while IFS= read -r -d '' file; do upload "$file"; done < <(
+            find dist/assets -type f ! -name '*.js' -print0
+          )
+          while IFS= read -r -d '' file; do upload "$file"; done < <(
+            find dist -type f ! -path 'dist/assets/*' ! -name '.DS_Store' -print0
+          )
