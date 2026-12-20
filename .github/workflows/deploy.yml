@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: beget-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -31,6 +35,7 @@ jobs:
       - name: Install FTP client
         run: sudo apt-get update && sudo apt-get install -y lftp
       - name: Deploy over FTPS
+        timeout-minutes: 15
         env:
           FTP_SERVER: ${{ vars.FTP_SERVER || 'tigran2e.beget.tech' }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
@@ -55,6 +60,7 @@ jobs:
             set ftp:list-options -a
             open --user \"$FTP_USERNAME\" --env-password \"ftp://$FTP_SERVER:21\"
             cd \"$FTP_SERVER_DIR\"
-            mirror --reverse --transfer-all --no-perms --verbose ./dist/ ./
+            mirror --reverse --ignore-time --no-perms --parallel=3 --verbose ./dist/assets/ ./assets/
+            mirror --reverse --transfer-all --no-perms --parallel=3 --exclude-glob assets/ --verbose ./dist/ ./
             bye
           "
