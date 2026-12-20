@@ -28,36 +28,33 @@ jobs:
           VITE_AUDIT_MODE: live
           TELEGRAM_BOT_TOKEN: ${{ secrets.VITE_TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.VITE_TELEGRAM_CHAT_ID }}
-      - name: Install SSH password helper
-        run: sudo apt-get update && sudo apt-get install -y sshpass
-      - name: Deploy over SSH
+      - name: Install FTP client
+        run: sudo apt-get update && sudo apt-get install -y lftp
+      - name: Deploy over FTPS
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          SSHPASS: ${{ secrets.FTP_PASSWORD }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
-          SSH_HOST_KEY: ${{ vars.SSH_HOST_KEY }}
         run: |
           set -eu
           : "${FTP_SERVER:?FTP_SERVER is required}"
           : "${FTP_USERNAME:?FTP_USERNAME is required}"
-          : "${SSHPASS:?FTP_PASSWORD is required}"
+          : "${LFTP_PASSWORD:?FTP_PASSWORD is required}"
           : "${FTP_SERVER_DIR:?FTP_SERVER_DIR is required}"
-          : "${SSH_HOST_KEY:?SSH_HOST_KEY is required}"
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-          printf '%s %s\n' "$FTP_SERVER" "$SSH_HOST_KEY" > ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/known_hosts
-
-          echo "Checking SSH authentication and remote rsync"
-          sshpass -e ssh -v -T \
-            -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
-            -o ConnectTimeout=15 -o NumberOfPasswordPrompts=1 \
-            -o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive,password \
-            "${FTP_USERNAME}@${FTP_SERVER}" \
-            'echo "SSH authentication and command execution OK"; command -v rsync || { echo "Remote rsync is unavailable" >&2; exit 1; }'
-
-          echo "Uploading production build"
-          sshpass -e rsync -rz --delay-updates \
-            -e 'ssh -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts -o ConnectTimeout=15 -o NumberOfPasswordPrompts=1 -o PubkeyAuthentication=no -o PreferredAuthentications=keyboard-interactive,password' \
-            ./dist/ "${FTP_USERNAME}@${FTP_SERVER}:${FTP_SERVER_DIR}"
+          lftp -c "
+            set cmd:fail-exit yes
+            set net:timeout 30
+            set net:max-retries 2
+            set ftp:ssl-force yes
+            set ftp:ssl-auth TLS
+            set ftp:ssl-protect-data yes
+            set ftp:ssl-protect-list yes
+            set ssl:verify-certificate yes
+            set ssl:check-hostname yes
+            set ftp:list-options -a
+            open --user \"$FTP_USERNAME\" --env-password \"ftp://$FTP_SERVER:21\"
+            cd \"$FTP_SERVER_DIR\"
+            mirror --reverse --transfer-all --no-perms --verbose ./dist/ ./
+            bye
+          "
