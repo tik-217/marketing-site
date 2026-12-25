@@ -166,7 +166,7 @@ function Who() {
   )
 }
 
-const bankruptcyCase = cases.find((item) => item.id === 'bankruptcy')
+const caseEmobil = cases.find((item) => item.id === 'emobil')
 const legalCase = cases.find((item) => item.id === 'legal')
 
 function CasesBlock() {
@@ -175,7 +175,7 @@ function CasesBlock() {
       <h2 className="section-heading">Кейсы в юридической нише</h2>
       <div className="case-preview-grid">
         <CasePreviewCard {...legalCase} />
-        <CasePreviewCard {...bankruptcyCase} />
+        <CasePreviewCard {...caseEmobil} />
       </div>
     </Section>
   )

@@ -17,7 +17,10 @@ import caseBankruptcyCompetitorsDark from '../../../shared/assets/images/case-ba
 import caseBankruptcyUspLight from '../../../shared/assets/images/case-bankruptcy-usp-light.avif'
 import caseBankruptcyUspDark from '../../../shared/assets/images/case-bankruptcy-usp-dark.avif'
 import { DOC_MOBILE_CROP } from './crops'
-import { documentLinks } from '../../../shared/config/documentLinks'
+import { documentLinks } from '@/shared/config/documentLinks'
+import caseLegalBuilding from '@/shared/assets/images/case-legal-building-1.avif'
+import caseEmobilLight from '@/shared/assets/images/case-legal-building-2.avif'
+import caseEmobilDark from '@/shared/assets/images/case-legal-building-2.avif'
 
 // TODO: под ссылками "Бриф", "Анализ ЦА", "Анализ конкурентов", "УТП" нужна одна находка из каждого документа.
 // TODO: у второго кейса добавить цифру по обращениям после первого месяца рекламы, тогда вернуть фразу про тестовый период.
@@ -76,53 +79,65 @@ export const cases = [
     ],
     metrics: [],
     description: [],
+      image: caseLegalBuilding,
   },
-  {
-    id: 'bankruptcy',
-    slug: 'bankrotstvo-fizicheskih-lic',
-    title: 'Банкротство физических лиц',
-    pageTitle: '5 поводов, с которыми к юристу по банкротству приходят клиенты',
-    seoDescription: '5 поводов, с которыми к юристу по банкротству приходят клиенты',
-    firstLeadLine: 'Бриф, аудитория, конкуренты и торговое предложение',
-    niche: 'Списание долгов',
-    orderedService: 'Маркетинговый анализ',
-    eyebrow: 'Банкротство физических лиц',
-    previewSummary: {
-      result: '5 типов клиентских запросов для будущей рекламы',
-      challengeLabel: 'Задача',
-      challenge: 'Подготовить фирму к запуску продвижения по банкротству',
-      solution: 'Анализ аудитории, конкурентов и торгового предложения за 14 рабочих дней',
-    },
-    cover: { src: caseBankruptcyAudienceLight, srcDark: caseBankruptcyAudienceDark, alt: 'Анализ целевой аудитории для услуги банкротства физических лиц', mobileCrop: DOC_MOBILE_CROP },
-    gallery: [
-      { light: caseBankruptcyAudienceLight, dark: caseBankruptcyAudienceDark, alt: 'Анализ целевой аудитории для услуги банкротства физических лиц', mobileCrop: DOC_MOBILE_CROP },
-      { light: caseBankruptcyCompetitorsLight, dark: caseBankruptcyCompetitorsDark, alt: 'Анализ конкурентов в нише банкротства физических лиц', mobileCrop: DOC_MOBILE_CROP },
-      { light: caseBankruptcyUspLight, dark: caseBankruptcyUspDark, alt: 'Уникальное торговое предложение для услуги банкротства физических лиц', mobileCrop: DOC_MOBILE_CROP },
-    ],
-    status: 'done',
-    period: '14 рабочих дней',
-    scope: ['Маркетинговый анализ'],
-    clientStory: [
-      'В банкротстве физических лиц заявки продают поштучно. Фирма начинала с нуля, без прототипа сайта и рекламных кампаний.',
-    ],
-    resultText:
-      'Анализ сдан за 14 рабочих дней. По нему запускаются реклама, сайт и айдентика, результаты добавлю после запуска.',
-    solutionSteps: [
-      {
-        title: 'Маркетинговый анализ',
-        text: 'Собрал бриф, описал целевую аудиторию, разобрал конкурентов и сформулировал уникальное торговое предложение.',
-        images: [
-          { src: caseBankruptcyBriefLight, srcDark: caseBankruptcyBriefDark, wide: true, alt: 'Обезличенный бриф по рекламе для банкротства физических лиц', caption: 'Бриф', docHref: documentLinks.bankruptcy.brief },
-          { src: caseBankruptcyAudienceLight, srcDark: caseBankruptcyAudienceDark, wide: true, alt: 'Анализ целевой аудитории для услуги банкротства физических лиц', caption: 'Анализ аудитории', docHref: documentLinks.bankruptcy.audience },
-          { src: caseBankruptcyCompetitorsLight, srcDark: caseBankruptcyCompetitorsDark, wide: true, alt: 'Анализ конкурентов в нише банкротства физических лиц', caption: 'Анализ конкурентов', docHref: documentLinks.bankruptcy.competitors },
-          { src: caseBankruptcyUspLight, srcDark: caseBankruptcyUspDark, wide: true, alt: 'Уникальное торговое предложение для услуги банкротства физических лиц', caption: 'Торговое предложение', docHref: documentLinks.bankruptcy.usp },
+    {
+        id: 'emobil',
+        slug: 'zaryadnye-stancii-dlya-elektromobiley',
+        title: 'Установка зарядных станций для электромобилей',
+        pageTitle: 'Получили заявки на установку зарядных станций на сумму более 300 000 ₽',
+        seoDescription: 'Кейс продвижения зарядных станций для электромобилей в Казани: настройка Яндекс Директа и привлечение клиентов.',
+        firstLeadLine: 'Маркетинговый анализ и запуск рекламы',
+        niche: 'Зарядные станции для электромобилей',
+        orderedService: 'Яндекс Директ',
+        eyebrow: '',
+        previewSummary: {
+            result: 'Получили заявки на сумму более 300 000 ₽',
+            challengeLabel: 'Задача',
+            challenge: 'Проверить спрос и получить заявки в Казани',
+            solution: 'Настройка Яндекс Директа',
+        },
+        cover: {
+            src: caseEmobilLight,
+            srcDark: caseEmobilDark,
+            alt: 'Сайт компании E-Mobil по установке зарядных станций в Казани',
+        },
+        gallery: [
+            {
+                light: caseEmobilLight,
+                dark: caseEmobilDark,
+                alt: 'Первый экран сайта E-Mobil',
+            },
         ],
-      },
-    ],
-    metrics: [],
-    description: [
-      '5 типов клиентских запросов, у каждого свой повод обратиться',
-      'По анализу запускаются реклама, сайт и айдентика',
-    ],
-  },
+        status: 'done',
+        period: '3 месяца',
+        scope: [
+            'Маркетинговый анализ',
+            'Яндекс Директ',
+        ],
+        clientStory: [
+            'E-Mobil — проект строительной компании ПСК "Регион Строй", которая устанавливает зарядные станции для электромобилей в подземных и наземных паркингах жилых комплексов Казани.',
+            'Задача состояла в том, чтобы проверить спрос на услугу и привлечь владельцев электромобилей через интернет-рекламу.',
+        ],
+        resultText:
+            'Получили заявки на установку зарядных станций на общую сумму более 300 000 ₽.',
+        solutionSteps: [
+            {
+                title: 'Маркетинговый анализ',
+                text: 'Изучил спрос, целевую аудиторию и конкурентов. Сформулировал предложение для владельцев электромобилей.',
+                images: [],
+            },
+            {
+                title: 'Яндекс Директ',
+                text: 'Настроил рекламные кампании для привлечения владельцев электромобилей, заинтересованных в установке зарядной станции в Казани.',
+                images: [],
+            },
+        ],
+        metrics: [],
+        description: [
+            'Более 300 000 ₽ в потенциальной выручке по заявкам',
+            'Привлечение клиентов через Яндекс Директ',
+        ],
+        image: caseEmobilLight,
+    },
 ]

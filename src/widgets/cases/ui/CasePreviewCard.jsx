@@ -7,7 +7,7 @@ import { CaseCardSlider } from './CaseCardSlider'
  * настоящие кнопки, поэтому карточка целиком не может быть одной <Link>: растянутой ссылкой становится кнопка
  * (через ::after поверх всего, кроме области слайдера, у нее z-index выше).
  */
-export function CasePreviewCard({ slug, title, pageTitle, eyebrow, cover, gallery, previewSummary, TitleTag = 'h3' }) {
+export function CasePreviewCard({ slug, title, pageTitle, eyebrow, cover, gallery, previewSummary, TitleTag = 'h3', image }) {
   const { pathname } = useLocation()
   const caseUrl = `/cases/${slug}${pathname === '/bankrotstvo' ? '?from=bankrotstvo' : ''}`
   const hasGallery = !previewSummary && gallery && gallery.length > 0
@@ -39,18 +39,7 @@ export function CasePreviewCard({ slug, title, pageTitle, eyebrow, cover, galler
     <Link to={caseUrl} className="case-preview-card">
       {previewSummary ? (
         <div className="case-summary">
-          <div className="case-summary__section case-summary__section--result">
-            <span className="case-summary__label">Результат</span>
-            <p className="case-summary__result">{previewSummary.result}</p>
-          </div>
-          <div className="case-summary__section">
-            <span className="case-summary__label">{previewSummary.challengeLabel || 'С чем пришел клиент'}</span>
-            <p>{previewSummary.challenge}</p>
-          </div>
-          <div className="case-summary__section">
-            <span className="case-summary__label">Решение</span>
-            <p>{previewSummary.solution}</p>
-          </div>
+          <img src={image} className={"case-summary__case-image"} />
         </div>
       ) : cover && <img src={cover.src} alt={cover.alt} loading="lazy" decoding="async" className="case-preview-card__cover" />}
       {body}
