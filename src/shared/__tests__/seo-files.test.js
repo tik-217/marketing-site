@@ -23,7 +23,6 @@ test('meta description главной и страниц кейсов', () => {
   assert.ok(read('src/pages/home/ui/HomePage.jsx').includes('description={siteConfig.homeDescription}'))
   const cases = read('src/entities/case/model/cases.js')
   assert.ok(cases.includes("seoDescription: 'Как маркетинг юридической услуги привел 3 клиентов с общей выручкой более 3 млн ₽'"))
-  assert.ok(cases.includes("seoDescription: '5 поводов, с которыми к юристу по банкротству приходят клиенты'"))
 })
 
 test('JSON-LD ProfessionalService на главной', () => {

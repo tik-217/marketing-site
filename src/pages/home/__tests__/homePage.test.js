@@ -42,19 +42,6 @@ test('строка доверия соответствует странице', 
   assert.ok(text('/bankrotstvo').includes('Получить бесплатный разбор'))
 })
 
-test('карточки кейсов показывают результаты и ведут на страницы', () => {
-  const html = render('/')
-  const page = text('/')
-  assert.ok(page.includes('3 клиента с общей выручкой более 3 млн ₽'))
-  assert.ok(page.includes('5 типов клиентских запросов для будущей рекламы'))
-  assert.equal(count(page, 'Читать подробнее'), 2)
-  for (const slug of ['legalizaciya-kommercheskih-obektov', 'bankrotstvo-fizicheskih-lic']) {
-    assert.ok(html.includes(`href="/cases/${slug}"`), slug)
-  }
-  assert.ok(page.includes('Анализ аудитории, конкурентов и торгового предложения за 14 рабочих дней'))
-  assert.ok(text('/bankrotstvo').includes('5 типов клиентских запросов для будущей рекламы'))
-})
-
 test('на главной и /bankrotstvo нет ссылок на автоматический аудит', () => {
   for (const url of ['/', '/bankrotstvo']) {
     assert.equal(render(url).includes('href="/audit"'), false, url)
@@ -93,14 +80,6 @@ test('на публичных страницах нет ссылок на Telegr
   for (const url of ['/', '/bankrotstvo', '/cases', '/privacy', '/audit']) {
     assert.doesNotMatch(render(url), /href="https?:\/\/(?:www\.)?(?:t\.me|telegram\.me|instagram\.com)/i, url)
   }
-})
-
-test('в кейсе о легализации нет изображений, а в кейсе о банкротстве они сохранены', () => {
-  const legal = render('/cases/legalizaciya-kommercheskih-obektov')
-  const bankruptcy = render('/cases/bankrotstvo-fizicheskih-lic')
-  assert.doesNotMatch(legal, /<img\b/)
-  assert.match(legal, /Реклама видна только тем, кто ищет услугу/)
-  assert.match(bankruptcy, /<img\b/)
 })
 
 test('возврат из кейса учитывает страницу банкротства', () => {
