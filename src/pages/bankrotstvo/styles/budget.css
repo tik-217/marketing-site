@@ -1,0 +1,77 @@
+.bfl-budget {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-page);
+}
+
+.bfl-budget table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.bfl-budget :is(th, td) {
+  padding: 16px 20px;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.bfl-budget thead {
+  background: var(--bg-surface-strong);
+}
+
+.bfl-budget th:first-child {
+  text-align: left;
+}
+
+.bfl-budget tbody tr {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bfl-budget tbody th {
+  font-weight: 400;
+}
+
+.bfl-budget td {
+  white-space: nowrap;
+}
+
+.bfl-budget strong {
+  color: var(--link);
+}
+
+.bfl-budget tbody tr:last-child {
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+}
+
+.bfl-budget tbody tr:last-child :is(th, strong) {
+  font-weight: 700;
+  color: inherit;
+}
+
+.bfl-decision {
+  max-width: 70ch;
+}
+
+.bfl-decision p {
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+}
+
+.bfl-budget th {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .bfl-budget :is(th, td) {
+    padding: 14px 4px;
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+
+  .bfl-budget th:first-child {
+    padding-left: 8px;
+  }
+}

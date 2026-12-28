@@ -1,4 +1,4 @@
-import { Eyebrow, Section } from '../../../shared/ui'
+import { Section } from '../../../shared/ui'
 import { CtaButton } from '../../../features/contact-cta'
 import { ContactForm } from './ContactForm'
 

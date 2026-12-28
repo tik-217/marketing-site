@@ -1,4 +1,15 @@
+@import './styles/methodology.css';
+@import './styles/preview.css';
+@import './styles/journey.css';
+@import './styles/development.css';
+@import './styles/budget.css';
+
 /* Страница для юристов по банкротству (/bankrotstvo). Цвета и размеры из токенов сайта, обе темы работают. */
+
+.bankrotstvo-page .btn:not(.btn--outline, .tariff__btn) {
+  --accent: #0057ad;
+  --accent-hover: #00458a;
+}
 
 .visually-hidden {
   position: absolute;
@@ -19,6 +30,24 @@
 }
 
 
+.bfl-reasons {
+  row-gap: var(--space-4);
+}
+
+.bfl-reasons li {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.bfl-reasons li::before {
+  content: '';
+  flex: 0 0 7px;
+  height: 7px;
+  margin-top: 0.55em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 /* Первый экран /bankrotstvo: длинный заголовок. Текстовая колонка шире, портрет уже, заголовок мельче и ровный по строкам. */
 .bankrotstvo-page .hero__headline {
   font-size: 26px;
@@ -26,9 +55,9 @@
 }
 
 @media (min-width: 769px) {
-  .bankrotstvo-page .hero__inner { grid-template-columns: 1.9fr 1fr; }
+  .bankrotstvo-page .hero__text { grid-column: span 8; }
   .bankrotstvo-page .hero__headline { font-size: clamp(28px, 2.9vw, 42px); max-width: none; }
-  .bankrotstvo-page .hero__portrait { max-width: 340px; justify-self: end; }
+  .bankrotstvo-page .hero__portrait { grid-column: span 4; }
 }
 
 @media (max-width: 768px) {

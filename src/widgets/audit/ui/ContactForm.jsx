@@ -10,7 +10,7 @@ const errorMessages = {
   submit: 'Не удалось отправить. Позвоните по номеру +7 918 022-09-01.',
 }
 
-export function ContactForm({ id, btnText = 'Получить беслатный разбор', help = 'Отвечу в течение 30 минут.', pageName }) {
+export function ContactForm({ id, btnText = 'Получить бесплатный разбор', help = 'Отвечу в течение 30 минут.', pageName, topic }) {
   const [sent, setSent] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState('')
@@ -40,7 +40,13 @@ export function ContactForm({ id, btnText = 'Получить беслатный
     setIsSubmitting(true)
     setError('')
     try {
-      await sendTelegramMessage(`Новая заявка с сайта${pageName ? `\nСтраница: ${pageName}` : ''}\nТелефон: ${contact}`)
+      const message = [
+        'Новая заявка с сайта',
+        pageName && `Страница: ${pageName}`,
+        topic && `Тема: ${topic}`,
+        `Телефон: ${contact}`,
+      ].filter(Boolean).join('\n')
+      await sendTelegramMessage(message)
       setSent(true)
       reachGoal('form_submit')
     } catch {

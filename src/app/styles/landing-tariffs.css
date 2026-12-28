@@ -3,9 +3,12 @@
 
 .tariffs {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
+  grid-template-columns: var(--grid-columns);
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-4);
 }
+
+.tariffs > * { min-width: 0; grid-column: span 12; }
 
 .tariff {
   display: flex;
@@ -24,7 +27,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 38px;
+  font-size: clamp(32px, 10vw, 38px);
   line-height: 1.1;
   letter-spacing: var(--tracking-tight);
   white-space: nowrap;
@@ -99,42 +102,35 @@
 /* Компьютер: три карточки в ряд, строки названия, цены, списка, срока и кнопки на одной линии. */
 @media (min-width: 1100px) {
   .tariffs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: auto auto 1fr auto auto;
-    column-gap: var(--space-4);
     row-gap: 0;
   }
   .tariff {
+    grid-column: span 4;
     display: grid;
     grid-row: span 5;
     grid-template-rows: subgrid;
     row-gap: var(--space-3);
   }
-  .tariff__price { font-size: 40px; }
+  .tariff__price { font-size: clamp(32px, 3vw, 40px); }
   .tariffs-foot { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: var(--space-6); }
   .tariffs-foot__cta { align-items: stretch; min-width: 340px; }
   .tariffs-foot__cta .btn { width: auto; }
 }
 
-/* Две карточки (/bankrotstvo): в ряд уже с планшета, вся сетка не шире 880 px. */
+/* Две карточки в ряд с планшета. */
 @media (min-width: 700px) {
   .tariffs.tariffs--two {
-    max-width: 880px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto auto 1fr auto auto;
-    column-gap: var(--space-4);
     row-gap: 0;
   }
   .tariffs--two .tariff {
+    grid-column: span 6;
     display: grid;
     grid-row: span 5;
     grid-template-rows: subgrid;
     row-gap: var(--space-3);
   }
-}
-
-@media (min-width: 1100px) {
-  .bankrotstvo-page .tariffs-foot { max-width: 880px; }
 }
 
 .tariffs-note { display: flex; flex-direction: column; gap: var(--space-1); color: var(--text-secondary); }

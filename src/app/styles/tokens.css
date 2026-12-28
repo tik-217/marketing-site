@@ -92,8 +92,12 @@
   --shadow-md: 0 4px 16px oklch(16% 0.008 250 / 0.08);
   --shadow-lg: 0 12px 32px oklch(16% 0.008 250 / 0.12);
 
-  --container-max: 1440px;
-  --gutter: var(--space-4);
+  --reading-width: 100%;
+  --content-max: 1248px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --container-max: calc(var(--content-max) + 2 * var(--gutter));
+  --grid-columns: repeat(12, minmax(0, 1fr));
+  --grid-gap: clamp(12px, 2.5vw, 24px);
   --section-y: var(--space-7);
   --header-height: 57px;
 }
@@ -107,8 +111,14 @@
 
 @media (min-width: 861px) {
   :root {
-    --gutter: var(--space-9);
     --section-y: var(--space-9);
+  }
+}
+
+/* Текстовые страницы занимают 8 из 12 колонок на широком экране. */
+@media (min-width: 1100px) {
+  :root {
+    --reading-width: calc((min(100vw - 2 * var(--gutter), var(--content-max)) + var(--grid-gap)) * 8 / 12 - var(--grid-gap));
   }
 }
 

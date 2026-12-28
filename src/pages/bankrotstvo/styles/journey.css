@@ -1,0 +1,160 @@
+.bfl-journey {
+  container-type: inline-size;
+  margin: var(--space-4) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.bfl-journey h4 {
+  margin-bottom: 6px;
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.bfl-flow-lines {
+  display: block;
+  width: 100%;
+  height: 32px;
+  color: var(--link);
+}
+
+.bfl-journey__start,
+.bfl-journey__paths > div,
+.bfl-journey__form,
+.bfl-journey__result {
+  position: relative;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+}
+
+.bfl-journey__start,
+.bfl-journey__form,
+.bfl-journey__result {
+  max-width: 430px;
+  margin-inline: auto;
+}
+
+/* Центры веток совпадают с линиями на 25% и 75% ширины схемы. */
+.bfl-journey__paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bfl-journey__paths > div {
+  margin-inline: 6px;
+}
+
+.bfl-journey__paths > div::before,
+.bfl-journey__form::before,
+.bfl-journey__result::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top: 8px solid var(--link);
+  border-bottom: 0;
+}
+
+.bfl-journey__form dl {
+  margin: 0;
+  text-align: left;
+}
+
+.bfl-journey__form dt {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.bfl-journey__form dd {
+  margin: 4px 0 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-strong);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.bfl-journey__result {
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+  border-color: transparent;
+}
+
+@container (max-width: 390px) {
+  .bfl-journey__paths > div {
+    padding: 10px 6px;
+    margin-inline: 3px;
+    font-size: 14px;
+  }
+
+  .bfl-journey__paths h4 {
+    font-size: 14px;
+  }
+}
+
+.bfl-fields,
+.bfl-checks {
+  margin: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  padding: 16px;
+  font-size: var(--text-sm);
+}
+
+.bfl-wire {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.bfl-wire li {
+  display: grid;
+  grid-template-columns: clamp(72px, 22%, 138px) 1fr;
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.bfl-wire__sketch {
+  display: grid;
+  align-items: center;
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-bottom: 0;
+}
+
+.bfl-wire__sketch svg {
+  display: block;
+  width: 100%;
+}
+
+.bfl-wire li:nth-child(even) .bfl-wire__sketch {
+  background: var(--bg-surface-strong);
+}
+
+.bfl-wire li:first-child .bfl-wire__sketch {
+  border-radius: 8px 8px 0 0;
+  color: var(--link);
+}
+
+.bfl-wire li:last-child .bfl-wire__sketch {
+  border-radius: 0 0 8px 8px;
+  color: var(--link);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bfl-wire__copy {
+  align-self: center;
+  padding-block: 12px;
+}
+
+.bfl-wire p {
+  margin-top: 4px;
+  color: var(--text-secondary);
+}

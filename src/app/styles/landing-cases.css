@@ -19,12 +19,15 @@
 
 .case-preview-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
+  grid-template-columns: var(--grid-columns);
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-5);
 }
 
+.case-preview-grid > * { min-width: 0; grid-column: span 12; }
+
 @media (min-width: 640px) {
-  .case-preview-grid { grid-template-columns: 1fr 1fr; }
+  .case-preview-grid > * { grid-column: span 6; }
 }
 
 .case-preview-card {
@@ -221,7 +224,7 @@
 .case-detail-page { padding-top: clamp(24px, 4vw, 40px); }
 
 .case-detail-header {
-  max-width: 720px;
+  max-width: var(--reading-width);
   width: 100%;
   margin: 0 auto;
   display: flex;
@@ -278,9 +281,10 @@
 }
 
 .case-detail-cover {
+  box-sizing: border-box;
   display: block;
   width: 100%;
-  max-width: 720px;
+  max-width: var(--reading-width);
   margin: 0 auto;
   height: auto;
   aspect-ratio: 16 / 9;
@@ -292,7 +296,7 @@
 }
 
 .case-article {
-  max-width: 720px;
+  max-width: var(--reading-width);
   width: 100%;
   margin: 0 auto;
   display: flex;
@@ -550,7 +554,7 @@
 }
 
 .case-detail-page .case-cta {
-  max-width: 720px;
+  max-width: var(--reading-width);
   margin-inline: auto;
   box-sizing: border-box;
 }
@@ -597,17 +601,20 @@ img.theme-image--dark {
 
 .walk-steps {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-6) var(--space-5);
+  grid-template-columns: var(--grid-columns);
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-6);
   list-style: none;
   padding: 0;
 }
 
+.walk-steps > * { min-width: 0; grid-column: span 12; }
+
 @media (min-width: 861px) {
-  .walk-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .walk-steps > * { grid-column: span 6; }
 }
 
-.walk-steps--large { grid-template-columns: 1fr; }
+.walk-steps--large > * { grid-column: span 12; }
 
 @media (max-width: 860px) {
   .walk-steps:not(.walk-steps--large) {
@@ -617,7 +624,7 @@ img.theme-image--dark {
     scroll-snap-type: x mandatory;
     margin-inline: calc(-1 * var(--gutter));
     padding-inline: var(--gutter);
-    scroll-padding-inline: var(--space-4);
+    scroll-padding-inline: var(--gutter);
     padding-bottom: var(--space-2);
   }
   .walk-steps:not(.walk-steps--large) .walk-step {
@@ -656,10 +663,16 @@ img.theme-image--dark {
 
 .situation-card__link { display: inline-block; margin-top: var(--space-3); color: var(--link); font-weight: 600; font-size: var(--text-sm); }
 
-.terms-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
+.terms-grid {
+  display: grid;
+  grid-template-columns: var(--grid-columns);
+  gap: var(--space-6) var(--grid-gap);
+}
+
+.terms-grid > * { min-width: 0; grid-column: span 12; }
 
 @media (min-width: 861px) {
-  .terms-grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+  .terms-grid > * { grid-column: span 6; }
 }
 
 .terms-col { display: flex; flex-direction: column; gap: var(--space-4); }
@@ -738,13 +751,7 @@ img.theme-image--dark {
 
 @media (min-width: 769px) {
   .hero__headline { font-size: clamp(26px, 2.9vw, 44px); }
-  .hero__inner { grid-template-columns: 1.5fr 1fr; }
 }
-
-@media (min-width: 1280px) {
-  .hero__inner { grid-template-columns: 1.3fr 1fr; }
-}
-
 
 .audit-form__hint { font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-1); }
 
@@ -835,18 +842,20 @@ img.theme-image--dark {
 
 .reviews-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
+  grid-template-columns: var(--grid-columns);
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-4);
 }
 
-@media (min-width: 769px) {
-  .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reviews-grid > :first-child { grid-column: 1 / -1; }
+.reviews-grid > * { min-width: 0; grid-column: span 12; }
+
+@media (min-width: 769px) and (width < 1100px) {
+  .reviews-grid > * { grid-column: span 6; }
+  .reviews-grid > :first-child { grid-column: span 12; }
 }
 
 @media (min-width: 1100px) {
-  .reviews-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .reviews-grid > :first-child { grid-column: auto; }
+  .reviews-grid > * { grid-column: span 4; }
 }
 
 /* Карточка как у кейсов: та же рамка, скругление и фон. */

@@ -49,21 +49,17 @@ test('на главной и /bankrotstvo нет ссылок на автома�
   }
 })
 
-test.skip('тарифы на главной и /bankrotstvo соответствуют общим данным', () => {
-  const home = text('/')
-  for (const tariff of homeTariffs) {
-    assert.ok(home.includes(tariff.name), tariff.name)
-    assert.ok(home.includes(tariff.price), tariff.price)
-  }
-  const html = render('/bankrotstvo')
-  const page = text('/bankrotstvo')
-  assert.equal(count(html, 'class="tariff__name"'), 3)
-  for (const tariff of homeTariffs) {
-    for (const value of [tariff.name, tariff.price, tariff.term, ...tariff.items]) {
-      assert.ok(page.includes(value), value)
+test('тарифы на главной и /bankrotstvo соответствуют общим данным', () => {
+  for (const url of ['/', '/bankrotstvo']) {
+    const html = render(url)
+    const page = text(url)
+    assert.equal(count(html, 'class="tariff__name"'), homeTariffs.length, url)
+    for (const tariff of homeTariffs) {
+      for (const value of [tariff.name, tariff.price, tariff.term, ...tariff.items]) {
+        assert.ok(page.includes(value), `${url} ${value}`)
+      }
     }
   }
-  assert.ok(page.includes('Получить бесплатный разбор\n'))
 })
 
 test('логотипы ведут на главную, а из каталога шапка ведет к банкротствам', () => {

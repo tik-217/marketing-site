@@ -166,11 +166,14 @@
 .hero__inner {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: var(--grid-columns);
+  column-gap: var(--grid-gap);
   align-items: center;
-  gap: var(--space-6);
+  row-gap: var(--space-6);
   padding-block: 56px;
 }
+
+.hero__text, .hero__portrait { min-width: 0; grid-column: span 12; }
 
 .hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
 
@@ -206,21 +209,16 @@
 }
 
 @media (min-width: 769px) {
-  .hero__inner {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-8);
-  }
+  .hero__text { grid-column: span 7; }
+  .hero__portrait { grid-column: span 5; }
   .hero__lead { font-size: var(--text-lg); margin-bottom: 40px; }
   .hero {
     min-height: 0;
   }
-  .hero__inner {
-    grid-template-columns: 1.3fr 1fr;
-  }
   .hero__text { gap: var(--space-4); }
   .hero__portrait {
     max-width: none;
-    height: min(56svh, 520px);
+    height: min(56svh, 44vw, 520px);
     object-position: 50% 22%;
   }
 }
@@ -240,12 +238,15 @@
 
 .situations-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
+  grid-template-columns: var(--grid-columns);
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-5);
 }
 
+.situations-grid > * { min-width: 0; grid-column: span 12; }
+
 @media (min-width: 861px) {
-  .situations-grid { grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-8); }
+  .situations-grid > * { grid-column: span 6; }
 }
 
 .situation-card {
@@ -317,21 +318,19 @@
 
 .phases-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
+  grid-template-columns: var(--grid-columns);
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-5);
 }
 
+.phases-grid > * { min-width: 0; grid-column: span 12; }
+
 @media (min-width: 640px) {
-  .phases-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .phases-grid > * { grid-column: span 6; }
 }
 
 @media (min-width: 1100px) {
-  .phases-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
+  .phases-grid > * { grid-column: span 3; }
 }
 
 .phase-card {

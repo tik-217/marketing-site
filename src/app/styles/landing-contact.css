@@ -2,15 +2,18 @@
 
 .audit {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
+  grid-template-columns: var(--grid-columns);
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-5);
   padding-block: var(--space-7);
 }
 
+.audit > * { min-width: 0; grid-column: span 12; }
+
 @media (min-width: 861px) {
+  .audit__copy { grid-column: span 7; }
+  .audit > .audit-form { grid-column: span 5; }
   .audit {
-    grid-template-columns: 1fr 440px;
-    gap: var(--space-8);
     align-items: start;
     padding-block: var(--space-9);
   }
@@ -198,12 +201,17 @@
 
 .about {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
+  grid-template-columns: var(--grid-columns);
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-5);
 }
 
+.about > * { min-width: 0; grid-column: span 12; }
+
 @media (min-width: 861px) {
-  .about { grid-template-columns: 340px 1fr; gap: var(--space-7); align-items: start; }
+  .about { align-items: start; }
+  .about__video { grid-column: span 4; }
+  .about__body { grid-column: span 8; }
 }
 
 .about__video {
@@ -403,7 +411,7 @@
 /* ---------- legal page ---------- */
 
 .legal {
-  max-width: 760px;
+  max-width: calc(var(--reading-width) + 2 * var(--gutter));
   padding-block: var(--space-6);
 }
 
