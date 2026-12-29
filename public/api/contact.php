@@ -13,7 +13,9 @@ if (strcasecmp($mediaType, 'application/json') !== 0) fail(415);
 if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 8192) fail(413);
 $input = json_decode(file_get_contents('php://input'), true);
 // Принимаем только формат действующей формы, включая уже открытые вкладки.
-if (!is_array($input) || array_keys($input) !== ['text'] || !is_string($input['text'])) fail(400);
+if (!is_array($input) || count($input) !== 2 || !is_string($input['text'] ?? null)) fail(400);
+$captchaToken = $input['captchaToken'] ?? null;
+if (!is_string($captchaToken) || trim($captchaToken) === '' || strlen($captchaToken) > 6000) fail(403);
 $lines = explode("\n", $input['text']);
 if (array_shift($lines) !== 'Новая заявка с сайта') fail(400);
 $phoneLine = array_pop($lines);
@@ -41,6 +43,22 @@ $configFile = __DIR__ . '/contact-config.php';
 if (!is_file($configFile)) fail(503);
 $config = require $configFile;
 if (!is_array($config) || empty($config['token']) || empty($config['chat_id'])) fail(503);
+if (empty($config['captchaSecret']) || !function_exists('curl_init')) fail(503);
+$check = curl_init('https://smartcaptcha.cloud.yandex.ru/validate');
+curl_setopt_array($check, [
+    CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 6,
+    CURLOPT_POSTFIELDS => http_build_query([
+        'secret' => $config['captchaSecret'], 'token' => $captchaToken,
+        'ip' => $_SERVER['REMOTE_ADDR'] ?? '',
+    ]),
+]);
+$body = curl_exec($check);
+$code = curl_getinfo($check, CURLINFO_HTTP_CODE);
+curl_close($check);
+if ($body === false || $code !== 200) fail(503);
+$verdict = json_decode($body, true);
+if (($verdict['status'] ?? '') !== 'ok' || ($verdict['host'] ?? '') !== 'gabulyan-tigran.ru') fail(403);
 // Ограничиваем частоту отправки с одного IP. Данные заявки здесь не сохраняются.
 $rateFile = sys_get_temp_dir() . '/site-contact-' . hash('sha256', $_SERVER['REMOTE_ADDR'] ?? 'unknown');
 $rate = fopen($rateFile, 'c+');
@@ -48,7 +66,6 @@ if (!$rate || !flock($rate, LOCK_EX)) fail(503);
 $last = (int)stream_get_contents($rate);
 if (time() - $last < 30) { flock($rate, LOCK_UN); fclose($rate); fail(429); }
 ftruncate($rate, 0); rewind($rate); fwrite($rate, (string)time()); fflush($rate); flock($rate, LOCK_UN); fclose($rate);
-if (!function_exists('curl_init')) fail(503);
 $curl = curl_init('https://api.telegram.org/bot' . $config['token'] . '/sendMessage');
 curl_setopt_array($curl, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15,
     CURLOPT_POSTFIELDS => http_build_query(['chat_id' => $config['chat_id'], 'text' => $text])]);

@@ -1,12 +1,14 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { sendTelegramMessage } from '../../../shared/api/telegram'
+import { verifyVisitor } from '../../../shared/api/smartCaptcha'
 import { reachGoal } from '../../../shared/lib/analytics/goals'
 import { Button } from '../../../shared/ui'
 
 const errorMessages = {
   phone: 'Введите номер телефона: от 10 до 15 цифр.',
   consent: 'Подтвердите согласие на обработку персональных данных.',
+  captcha: 'Не удалось пройти проверку. Попробуйте еще раз или позвоните по номеру +7 918 022-09-01.',
   submit: 'Не удалось отправить. Позвоните по номеру +7 918 022-09-01.',
 }
 
@@ -39,18 +41,21 @@ export function ContactForm({ id, btnText = 'Получить бесплатны
     submittingRef.current = true
     setIsSubmitting(true)
     setError('')
+    let captchaToken
     try {
+      captchaToken = await verifyVisitor(form)
+      if (!form.isConnected || !form.elements.consent.checked) return
       const message = [
         'Новая заявка с сайта',
         pageName && `Страница: ${pageName}`,
         topic && `Тема: ${topic}`,
         `Телефон: ${contact}`,
       ].filter(Boolean).join('\n')
-      await sendTelegramMessage(message)
+      await sendTelegramMessage(message, captchaToken)
       setSent(true)
       reachGoal('form_submit')
     } catch {
-      setError('submit')
+      setError(captchaToken ? 'submit' : 'captcha')
     } finally {
       submittingRef.current = false
       setIsSubmitting(false)

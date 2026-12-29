@@ -35,7 +35,13 @@ export function ContactDialog() {
   }, [open])
 
   return (
-    <dialog ref={dialogRef} className="contact-dialog" aria-labelledby="contact-dialog-title" onClose={() => setOpen(false)}>
+    <dialog ref={dialogRef} className="contact-dialog" aria-labelledby="contact-dialog-title" onClose={event => {
+      if (event.currentTarget.dataset.captchaSuspended) {
+        delete event.currentTarget.dataset.captchaSuspended
+        return
+      }
+      setOpen(false)
+    }}>
       <button type="button" className="contact-dialog__close" aria-label="Закрыть" onClick={() => dialogRef.current.close()}>×</button>
       <h2 id="contact-dialog-title" className="contact-dialog__title">{topic || 'Получить бесплатный разбор'}</h2>
       {open && <ContactForm id="contact-dialog" pageName={pageName} topic={topic} btnText={topic ? 'Оставить заявку' : undefined} />}

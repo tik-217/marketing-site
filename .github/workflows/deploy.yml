@@ -27,9 +27,14 @@ jobs:
       - name: Lint
         run: npm run lint
       - name: Build
-        run: npm run build
+        run: |
+          export VITE_SMARTCAPTCHA_SITE_KEY="$(node -p 'JSON.parse(process.env.SMARTCAPTCHA_KEYS).sitekey')"
+          export SMARTCAPTCHA_SERVER_KEY="$(node -p 'JSON.parse(process.env.SMARTCAPTCHA_KEYS).secret')"
+          unset SMARTCAPTCHA_KEYS
+          npm run build
         env:
           VITE_AUDIT_MODE: live
+          SMARTCAPTCHA_KEYS: ${{ secrets.SMARTCAPTCHA_KEYS }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.VITE_TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.VITE_TELEGRAM_CHAT_ID }}
       - name: Deploy over FTPS
