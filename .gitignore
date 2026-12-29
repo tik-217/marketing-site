@@ -26,3 +26,6 @@ dist-ssr
 
 # Отдельная локальная копия проекта (не часть этого репозитория)
 /marketing-site/
+
+public/api/logs/*
+!public/api/logs/.htaccess
