@@ -84,7 +84,7 @@ if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 8192) {
 $input = json_decode(file_get_contents('php://input'), true);
 
 // Принимаем только формат действующей формы, включая уже открытые вкладки.
-if (!is_array($input) || count($input) !== 2 || !is_string($input['text'] ?? null)) {
+if (!is_array($input) || !is_string($input['text'] ?? null)) {
     fail(400, 'bad_shape', ['keys' => is_array($input) ? array_keys($input) : null]);
 }
 
@@ -109,13 +109,17 @@ if (strlen($digits) < 10 || strlen($digits) > 15) {
 }
 
 $message = ['Новая заявка с сайта'];
+$pageForLog = null;
+$topicForLog = null;
 
 if (isset($lines[0]) && str_starts_with($lines[0], 'Страница: ')) {
     $path = rtrim(substr(array_shift($lines), strlen('Страница: ')), '/') ?: '/';
     $pages = ['/', '/bankrotstvo', '/audit', '/privacy', '/cases',
         '/cases/legalizaciya-kommercheskih-obektov', '/cases/zaryadnye-stancii-dlya-elektromobiley'];
     // Не пересылаем произвольные пути или идентификаторы отчетов.
-    $message[] = 'Страница: ' . (in_array($path, $pages, true) ? $path : 'Другая страница');
+    $safePath = in_array($path, $pages, true) ? $path : 'Другая страница';
+    $message[] = 'Страница: ' . $safePath;
+    $pageForLog = $safePath;
 }
 
 if ($lines) {
@@ -125,6 +129,7 @@ if ($lines) {
         fail(400, 'bad_topic', ['lines' => count($lines)]);
     }
     $message[] = $lines[0];
+    $topicForLog = $lines[0];
 }
 
 $message[] = 'Телефон: ' . (str_starts_with($match[1], '+') ? '+' : '') . $digits;
@@ -210,8 +215,8 @@ if ($status !== 200 || !is_array($data) || empty($data['ok'])) {
 }
 
 app_log('info', 'sent', [
-    'page'   => $message[1] ?? null,
-    'topic'  => $message[2] ?? null,
+    'page'   => $pageForLog,
+    'topic'  => $topicForLog,
     'digits' => strlen($digits),
 ]);
 
