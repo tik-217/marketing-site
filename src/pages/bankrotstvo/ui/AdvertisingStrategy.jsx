@@ -18,7 +18,7 @@ export function AdvertisingStrategy({ scenario, onChange }) {
   return (
     <>
       <div className="container">
-        <StageHeading stage="Этап 2 · Стратегия и семантика" title="Как поисковый запрос влияет на объявление и сайт">
+        <StageHeading stage="Этап 2 · Стратегия и семантика" title="Как я подбираю объявление под запрос">
           Для каждой группы запросов готовлю свое объявление и первый экран сайта.
         </StageHeading>
       </div>

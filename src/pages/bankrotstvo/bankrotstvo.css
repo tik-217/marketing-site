@@ -24,13 +24,6 @@
   border: 0;
 }
 
-/* Заголовки этой страницы шире, чем на главной, и переносятся ровно: "Не гарантирую цену лида" не рвется посередине. */
-.bankrotstvo-page .section-heading {
-  max-width: 36ch;
-  text-wrap: balance;
-}
-
-
 .bfl-reasons {
   row-gap: var(--space-4);
 }
@@ -75,10 +68,23 @@
 
 .bankrotstvo-page .section { border-top: 0; }
 .bankrotstvo-page .container.stack { gap: var(--block-gap); }
+/* В двухколоночных блоках заголовок занимает ширину своей колонки. */
+.bankrotstvo-page :is(.section-heading, .audit__heading, .hero__headline, .bfl-method-intro h3) {
+  max-width: 100%;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  /* Восемь колонок из двенадцати с учетом семи промежутков. */
+  .bankrotstvo-page .container > .section-heading,
+  .bankrotstvo-page .container:not(.bfl-preview__screens) > .bfl-method-intro h3 {
+    max-width: calc((100% + var(--grid-gap)) * 2 / 3 - var(--grid-gap));
+  }
+}
+
 .bankrotstvo-page :is(.section-heading, .audit__heading, .hero__headline) {
   letter-spacing: -.03em;
   line-height: 1.14;
-  text-wrap: balance;
 }
 
 .bankrotstvo-page .btn { min-height: 56px; box-sizing: border-box; }
@@ -129,7 +135,7 @@
 
 .bankrotstvo-page .hero { min-height: 0; background: var(--bg-inverse); }
 .bankrotstvo-page .hero__inner { padding-block: 64px; }
-.bankrotstvo-page .hero__headline { font-size: clamp(32px, 4vw, 52px); max-width: none; }
+.bankrotstvo-page .hero__headline { font-size: clamp(32px, 4vw, 52px); }
 .bankrotstvo-page .hero__text { gap: 20px; }
 .bankrotstvo-page .hero__lead { margin: 0; line-height: 1.5; }
 .bankrotstvo-page .hero__cta { margin-top: 12px; gap: 12px; width: 100%; }

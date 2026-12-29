@@ -63,7 +63,7 @@ function Hero() {
 function Situations() {
   return (
     <Section containerClassName="stack">
-      <h2 className="section-heading">С чем ко мне приходят юристы по банкротству</h2>
+      <h2 className="section-heading">С чем ко мне приходят юристы</h2>
       <ul className="situations-grid bfl-reasons">
         {situations.map((reason) => (
           <li key={reason}>{reason}</li>
@@ -141,7 +141,7 @@ function Price() {
 function Faq() {
   return (
     <Section id="faq" containerClassName="stack stack--tight">
-      <h2 className="section-heading">Цена заявки, сроки и чем это лучше покупки лидов</h2>
+      <h2 className="section-heading">Частые вопросы о рекламе</h2>
       <div className="faq-list">
         {faq.map(([question, answer]) => (
           <details className="faq-item" key={question}>
@@ -170,7 +170,7 @@ export function BankrotstvoPage() {
             pageName="/bankrotstvo"
             help="Отвечу за 30 минут. План пришлю в течение 2 часов."
             copy={{
-              heading: 'Посчитаю, сколько будет стоить заявка на банкротство',
+              heading: 'Рассчитаю цену заявки на банкротство',
               lead: 'Бесплатно рассчитаю приемлемую стоимость заявки и ориентир по бюджету на данных Яндекса.',
             }}
           />
@@ -187,7 +187,7 @@ export function BankrotstvoPage() {
             pageName="/bankrotstvo"
             help="Отвечу за 30 минут. План пришлю в течение 2 часов."
             copy={{
-              heading: 'Рассчитаю бюджет на рекламу в вашем регионе',
+              heading: 'Рассчитаю бюджет для вашего региона',
               lead: 'Оставьте номер телефона. Уточню, где вы работаете и с какой суммы долга берете дела. Бесплатно рассчитаю, сколько заявок можно получить из Яндекса и по какой цене.',
             }}
           />

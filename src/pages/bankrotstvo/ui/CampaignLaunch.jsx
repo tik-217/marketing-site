@@ -10,7 +10,7 @@ const checks = [
 export function CampaignLaunch() {
   return (
     <Section id="campaign-launch" containerClassName="stack">
-      <StageHeading stage="Этап 5 · Запуск рекламы" title="Что я проверяю при запуске Яндекс Директа" />
+      <StageHeading stage="Этап 5 · Запуск рекламы" title="Что я проверяю при запуске рекламы" />
       <ol className="bfl-launch">
         {checks.map(([title, ...items]) => (
           <li key={title}>

@@ -50,7 +50,7 @@ export function ProfitCalculator() {
 
   return (
     <Section id="calculator" containerClassName="stack">
-      <h2 className="section-heading">Сколько вы заработаете на рекламе банкротства?</h2>
+      <h2 className="section-heading">Сколько принесет реклама?</h2>
       <div className="bfl-calc">
         <div className="bfl-calc__inputs">
           <div className="bfl-calc__summary">
