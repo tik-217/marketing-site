@@ -7,7 +7,7 @@ import { PhoneIcon } from '../../../shared/ui'
  * telegram: свой адрес и название блока для иконки Telegram (на странице /bankrotstvo), по умолчанию общий чат.
  * homeHref: куда ведет логотип. У /bankrotstvo своя главная, это она сама.
  */
-export function Header({ homeHref = '/' }) {
+export function Header({ homeHref = '/', children }) {
   const headerRef = useRef(null)
   const heightRef = useRef(0)
   const { pathname } = useLocation()
@@ -38,6 +38,7 @@ export function Header({ homeHref = '/' }) {
           <span className="site-header__role">Маркетолог</span>
         </Link>
         <span className="site-header__spacer" />
+        {children}
         <div className="site-header__socials">
           <a href="tel:+79180220901" className="social-link site-header__phone" aria-label={`Позвонить ${contacts.phone}`}>
             <PhoneIcon />

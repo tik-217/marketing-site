@@ -47,22 +47,22 @@
 .bfl-method__switch {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  box-shadow: 0 3px 12px rgb(0 0 0 / 6%);
   display: flex;
-  padding: 6px;
+  padding: 3px;
   gap: 6px;
   background: var(--bg-surface);
 }
 
 .bfl-method__switch button {
   flex: 1;
-  padding: 14px 6px;
+  padding: 5px 4px;
+  min-height: 44px;
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  font: 600 var(--text-body)/1.3 var(--font-display);
+  font: 600 16px/1.3 var(--font-display);
   text-wrap: balance;
 }
 
@@ -98,7 +98,7 @@
 }
 
 .bfl-method summary strong,
-.bfl-decision h3 {
+.bfl-decision h4 {
   font: 700 var(--text-card-title)/1.3 var(--font-display);
 }
 
@@ -148,39 +148,6 @@
   padding-bottom: 0;
 }
 
-.bfl-docs h3 {
-  font-size: var(--text-card-title);
-}
-
-.bfl-docs > div {
-  display: grid;
-  grid-template-columns: var(--grid-columns);
-  column-gap: var(--grid-gap);
-  row-gap: var(--space-4);
-  margin-top: var(--space-4);
-}
-
-.bfl-docs > div > * { min-width: 0; grid-column: span 3; }
-
-.bfl-docs a {
-  font-size: var(--text-sm);
-  font-weight: 600;
-}
-
-.bfl-docs img {
-  display: block;
-  width: 100%;
-  height: auto;
-  box-sizing: border-box;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  margin-bottom: 6px;
-}
-
-.bfl-docs a:hover img {
-  border-color: var(--link);
-}
-
 .bfl-sticky {
   margin-top: var(--space-3);
   position: sticky;
@@ -189,22 +156,15 @@
   padding-block: var(--space-3);
 }
 
-@media (max-width: 768px) {
-  .bfl-docs > div > * { grid-column: span 6; }
-
-  .bfl-docs a {
-    font-size: 14px;
-  }
-}
-
 /* При переходе по якорю учитываем шапку и закрепленный выбор примера. */
 @media (min-height: 481px) {
   .bfl-process .section[id] {
-    scroll-margin-top: calc(var(--header-height) + max(0px, 112px - var(--section-y)));
+    padding-top: max(84px, var(--stage-gap));
+    scroll-margin-top: var(--header-height);
   }
 
   .bfl-process :is(summary, select, .bfl-work__menu button, .bfl-stage-cta) {
-    scroll-margin-top: calc(var(--header-height) + 112px);
+    scroll-margin-top: calc(var(--header-height) + 84px);
   }
 }
 
@@ -223,16 +183,47 @@
 
 .bfl-launch > * { min-width: 0; grid-column: span 4; }
 
-.bfl-launch li {
+.bfl-launch > li {
   border-top: 2px solid var(--accent);
   padding-top: 18px;
 }
 
-.bfl-launch p {
-  margin-top: 10px;
+.bfl-launch ul { margin-top: 14px; }
+.bfl-launch ul li {
+  display: flex;
+  gap: 10px;
+  padding-block: 5px;
+  font-size: 16px;
+  line-height: 1.4;
   color: var(--text-secondary);
 }
 
 @media (max-width: 960px) {
   .bfl-launch > * { grid-column: span 12; }
+}
+
+.bfl-methodology { padding-block: var(--section-y); }
+.bfl-methodology .section { padding-block: var(--stage-gap) 0; }
+.bfl-methodology .bfl-strategy { margin-bottom: 0; }
+.bfl-methodology .container.stack { gap: min(var(--block-gap), 32px); }
+.bfl-method-intro h3 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.22;
+  max-width: 44ch;
+  text-wrap: balance;
+}
+.bfl-methodology .bfl-sticky { padding-block: 6px; background: var(--bg-page); }
+@media (max-width: 520px) {
+  .bfl-method__switch button { font-size: 14px; line-height: 1.15; }
+}
+
+.bfl-launch ul li::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 6px;
+  margin-top: 6px;
+  border: solid var(--link);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
 }

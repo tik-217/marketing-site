@@ -141,3 +141,8 @@
     }
   }
 }
+
+.bfl-preview__screens mark {
+  color: inherit;
+  background: linear-gradient(transparent 65%, #ffe584 65%);
+}

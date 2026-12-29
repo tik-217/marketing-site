@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { isReviewsVisible, reviewsConfig } from '../../../shared/config/reviews'
 import { Section } from '../../../shared/ui'
 
@@ -39,7 +40,33 @@ function Stars({ rating }) {
   )
 }
 
-export function Reviews({ id, config = reviewsConfig }) {
+function ReviewExcerpt({ text }) {
+  const quote = useRef(null)
+  const [expanded, setExpanded] = useState(false)
+  const [clipped, setClipped] = useState(false)
+
+  useEffect(() => {
+    const element = quote.current
+    const observer = new ResizeObserver(() => {
+      if (!expanded) setClipped(element.scrollHeight > element.clientHeight + 1)
+    })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [expanded])
+
+  return (
+    <>
+      <blockquote ref={quote} className="review-card__text" data-expanded={expanded}>{text}</blockquote>
+      {clipped && (
+        <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {expanded ? 'Свернуть' : 'Читать полностью'}
+        </button>
+      )}
+    </>
+  )
+}
+
+export function Reviews({ id, config = reviewsConfig, compact = false }) {
   if (!isReviewsVisible(config)) return null
 
   return (
@@ -53,7 +80,7 @@ export function Reviews({ id, config = reviewsConfig }) {
               <span className="review-card__date">{item.date}</span>
             </div>
             <figcaption className="review-card__name">{item.name}</figcaption>
-            <blockquote className="review-card__text">{item.text}</blockquote>
+            {compact ? <ReviewExcerpt text={item.text} /> : <blockquote className="review-card__text">{item.text}</blockquote>}
           </figure>
         ))}
       </div>

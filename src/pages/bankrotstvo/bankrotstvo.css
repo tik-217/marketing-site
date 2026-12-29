@@ -1,3 +1,4 @@
+@import './styles/calculator.css';
 @import './styles/methodology.css';
 @import './styles/preview.css';
 @import './styles/journey.css';
@@ -48,19 +49,182 @@
   background: var(--accent);
 }
 
-/* Первый экран /bankrotstvo: длинный заголовок. Текстовая колонка шире, портрет уже, заголовок мельче и ровный по строкам. */
-.bankrotstvo-page .hero__headline {
-  font-size: 26px;
+.bankrotstvo-page {
+  --text-h2: clamp(26px, 3.2vw, 38px);
+  --text-card-title: clamp(18px, 1.8vw, 22px);
+  --text-body: clamp(16px, 1.5vw, 18px);
+  --text-caption: 14px;
+  --leading-normal: 1.5;
+  --section-y: 56px;
+  --block-gap: 40px;
+  --stage-gap: 80px;
+  --bg-inverse: #111315;
+}
+
+:root:not([data-theme='dark']) .bankrotstvo-page {
+  --bg-page: #fff;
+  --bg-surface: #f5f7fa;
+  --text-primary: #17191c;
+  --text-secondary: #59616c;
+  --border-subtle: #e2e6eb;
+  --accent-soft: #edf5ff;
+  --link: #0057ad;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.bankrotstvo-page .section { border-top: 0; }
+.bankrotstvo-page .container.stack { gap: var(--block-gap); }
+.bankrotstvo-page :is(.section-heading, .audit__heading, .hero__headline) {
+  letter-spacing: -.03em;
+  line-height: 1.14;
   text-wrap: balance;
 }
 
+.bankrotstvo-page .btn { min-height: 56px; box-sizing: border-box; }
+.bankrotstvo-page main > [id] { scroll-margin-top: var(--header-height); }
+
+.bfl-nav button { display: none; }
+#bfl-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
+  margin-right: 20px;
+}
+#bfl-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+#bfl-links a:last-child, #bfl-links a:hover { color: var(--link); }
+
+@media (max-width: 1160px) {
+  .bfl-nav button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    font: 600 15px var(--font-display);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+  .bfl-nav button[aria-expanded=false] + #bfl-links { display: none; }
+  #bfl-links {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 8px var(--gutter) 16px;
+    background: var(--bg-page);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.bankrotstvo-page .hero { min-height: 0; background: var(--bg-inverse); }
+.bankrotstvo-page .hero__inner { padding-block: 64px; }
+.bankrotstvo-page .hero__headline { font-size: clamp(32px, 4vw, 52px); max-width: none; }
+.bankrotstvo-page .hero__text { gap: 20px; }
+.bankrotstvo-page .hero__lead { margin: 0; line-height: 1.5; }
+.bankrotstvo-page .hero__cta { margin-top: 12px; gap: 12px; width: 100%; }
+.bankrotstvo-page .hero__help { font-size: 14px; }
+.bankrotstvo-page .hero-trust { grid-template-columns: repeat(2, 1fr); max-width: 400px; }
+.bankrotstvo-page .hero-trust__title { font-size: 20px; }
+.bankrotstvo-page .hero-trust__caption { font-size: 15px; }
 @media (min-width: 769px) {
-  .bankrotstvo-page .hero__text { grid-column: span 8; }
-  .bankrotstvo-page .hero__headline { font-size: clamp(28px, 2.9vw, 42px); max-width: none; }
-  .bankrotstvo-page .hero__portrait { grid-column: span 4; }
+  .bankrotstvo-page .hero__portrait { height: clamp(410px, 44vw, 560px); }
+}
+
+.bankrotstvo-page .audit { padding-block: var(--section-y); align-items: center; }
+.bankrotstvo-page #audit { background: var(--bg-surface); }
+.bankrotstvo-page #audit .audit__heading { color: var(--text-primary); }
+.bankrotstvo-page #audit .audit__lead { color: var(--text-secondary); }
+.bankrotstvo-page #audit .audit-form { box-shadow: none; }
+.bankrotstvo-page .audit__copy { gap: 16px; }
+
+.bfl-cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+.bfl-case {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+}
+.bfl-case h3 { font-size: var(--text-card-title); line-height: 1.3; margin-bottom: 32px; }
+.bfl-case strong {
+  margin-top: auto;
+  font: 800 clamp(30px, 3.4vw, 44px)/1.15 var(--font-display);
+  letter-spacing: -.035em;
+}
+.bfl-case p { margin: 8px 0 24px; color: var(--text-secondary); }
+.bfl-case > span { color: var(--link); font-weight: 600; }
+.bfl-case:hover { background: var(--accent-soft); }
+.bfl-case:hover > span { text-decoration: underline; }
+
+.bankrotstvo-page .review-card__text[data-expanded=false] {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bankrotstvo-page .review-card button {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 10px 0;
+  min-height: 44px;
+  background: none;
+  border: none;
+  font: 600 16px var(--font-body);
+  color: var(--link);
+  cursor: pointer;
+}
+.bankrotstvo-page .reviews-grid:has([data-expanded=true]) { align-items: start; }
+
+@media (min-width: 1024px) {
+  .bankrotstvo-page {
+    --section-y: 64px;
+    --stage-gap: 96px;
+  }
+}
+
+@media (max-width: 600px) {
+  .bankrotstvo-page {
+    --section-y: 40px;
+    --stage-gap: 56px;
+  }
 }
 
 @media (max-width: 768px) {
-  /* как на главной (28-31 px против описания 16 px), иначе длинный заголовок выглядит мелким */
-  .bankrotstvo-page .hero__headline { font-size: clamp(28px, 7.4vw, 40px); line-height: 1.12; }
+  .bankrotstvo-page {
+    --block-gap: 24px;
+  }
+  .bankrotstvo-page .btn { min-height: 52px; }
+  .bankrotstvo-page .hero__inner { padding-block: 36px; }
+  .bankrotstvo-page .hero__headline { font-size: clamp(28px, 8.3vw, 36px); }
+  .bankrotstvo-page .hero__cta { margin-top: 4px; }
+  .bankrotstvo-page .hero__cta .btn { width: 100%; }
+  .bankrotstvo-page .hero__portrait { height: clamp(260px, 78vw, 340px); }
+  .bankrotstvo-page .hero-trust__caption { font-size: 14px; }
+  .bfl-cases { grid-template-columns: 1fr; gap: 16px; }
+  .bfl-case, .bankrotstvo-page .review-card { padding: 20px; }
+  .bfl-case h3 { margin-bottom: 20px; }
+  .bankrotstvo-page .reviews-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+  }
+  .bankrotstvo-page .review-card { flex: 0 0 90%; scroll-snap-align: start; }
 }

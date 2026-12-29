@@ -31,7 +31,7 @@ export function BudgetComparison() {
         </table>
       </div>
       <div className="bfl-decision">
-        <h3>По ипотеке заявка вдвое дороже, а договор вдвое дешевле</h3>
+        <h4>По ипотеке заявка вдвое дороже, а договор вдвое дешевле</h4>
         <p>По ипотеке договор стоит {formatRubles(mortgage.contractCost)} при лимите {formatRubles(limit)}. Эту группу я бы расширил постепенно. По запросам о цене сначала проверил бы, почему {cost.leads - cost.qualified} из {cost.leads} заявок не подошли.</p>
       </div>
       <StageCta stage="process" label="Получить бесплатный разбор" />

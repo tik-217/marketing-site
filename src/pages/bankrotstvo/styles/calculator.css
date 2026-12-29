@@ -1,0 +1,185 @@
+.bfl-calc {
+  display: grid;
+  grid-template-columns: var(--grid-columns);
+  gap: var(--grid-gap);
+  font-variant-numeric: tabular-nums;
+}
+
+.bfl-calc > * {
+  grid-column: span 6;
+  min-width: 0;
+}
+
+.bfl-calc__inputs {
+  display: grid;
+  gap: var(--space-4);
+  grid-auto-rows: max-content;
+  align-content: space-between;
+}
+
+.bfl-calc__inputs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max(145px, calc((100% - 2 * var(--grid-gap)) / 3));
+  align-items: center;
+  gap: 6px var(--grid-gap);
+}
+
+.bfl-calc__field {
+  position: relative;
+  min-width: 0;
+}
+
+.bfl-calc__field input {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: right;
+  padding: 10px 36px 10px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.bfl-calc__field input[readonly] {
+  background: var(--bg-surface-strong);
+  border-color: transparent;
+  cursor: default;
+}
+
+.bfl-calc__field span {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.bfl-calc__hint {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.bfl-calc__inputs small {
+  grid-column: 1 / -1;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.bfl-calc__inputs input[aria-invalid=true] { border-color: #da534a; }
+
+.bfl-calc__inputs button {
+  place-self: end start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  min-height: 48px;
+  padding: 10px 0;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.bfl-calc__output {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr);
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+
+.bfl-calc__output > [aria-live] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.bfl-calc__cards {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--grid-gap);
+}
+
+.bfl-calc__cards > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: clamp(12px, 4cqi, 24px);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.bfl-calc__cards dt {
+  font-size: clamp(14px, 3cqi, 17px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.bfl-calc__cards dd {
+  margin: 0;
+  font: 800 clamp(19px, 5.7cqi, 36px)/1.2 var(--font-display);
+  letter-spacing: var(--tracking-tight);
+}
+
+.bfl-calc__cards .bfl-calc__profit {
+  background: #edf5ff;
+  color: #00458a;
+  border-color: transparent;
+}
+
+.bfl-calc__profit[data-loss=true] { background: #fff0ed; color: #93291d; }
+
+.bfl-calc__output h3:not(:first-child) {
+  margin-top: var(--space-5);
+  font-size: var(--text-card-title);
+}
+
+.bfl-calc__output .btn { margin-top: var(--space-4); width: 100%; }
+
+@media (max-width: 860px) {
+  .bfl-calc > * { grid-column: span 12; }
+}
+
+@media (max-width: 520px) {
+  .bfl-calc__inputs > div { grid-template-columns: minmax(0, 1fr); }
+  .bfl-calc__field input { text-align: left; }
+}
+
+.bfl-calc h3 { font-size: var(--text-card-title); }
+.bfl-calc__output > h3:first-child { margin-bottom: 16px; }
+.bfl-calc__field input { height: 48px; }
+.bfl-calc__profit dd { font-size: clamp(20px, 6.4cqi, 44px); }
+.bfl-calc__live { display: none; }
+
+@media (max-width: 860px) {
+  .bfl-calc { row-gap: 24px; }
+  .bfl-calc__inputs .bfl-calc__summary {
+    grid-template-columns: 1fr;
+    min-height: 48px;
+    background: var(--bg-page);
+    position: sticky;
+    top: var(--header-height);
+    z-index: 2;
+  }
+  .bfl-calc__inputs:focus-within .bfl-calc__summary h3 { display: none; }
+  .bfl-calc__inputs:focus-within .bfl-calc__live {
+    display: block;
+    overflow-wrap: anywhere;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: #edf5ff;
+    color: #00458a;
+    font-weight: 700;
+  }
+  .bfl-calc__field input { scroll-margin-top: calc(var(--header-height) + 60px); }
+}

@@ -19,7 +19,7 @@ export function AdvertisingStrategy({ scenario, onChange }) {
     <>
       <div className="container">
         <StageHeading stage="Этап 2 · Стратегия и семантика" title="Как поисковый запрос влияет на объявление и сайт">
-          Собираю поисковые запросы в вашем регионе и группирую их по смыслу. Для каждой группы готовлю объявление, заголовок сайта и вопрос в форме.
+          Для каждой группы запросов готовлю свое объявление и первый экран сайта.
         </StageHeading>
       </div>
       <div className="container bfl-sticky">

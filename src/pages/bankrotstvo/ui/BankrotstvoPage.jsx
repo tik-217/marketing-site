@@ -8,7 +8,8 @@ import { CtaButton } from '../../../features/contact-cta'
 import portrait from '../../../shared/assets/images/tigran-portrait.avif'
 import portraitSmall from '../../../shared/assets/images/tigran-portrait-480.avif'
 import { Audit } from '../../../widgets/audit'
-import { CasePreviewCard } from '../../../widgets/cases'
+import { Link } from 'react-router-dom'
+import { PageNav } from './PageNav'
 import { Footer } from '../../../widgets/footer'
 import { Header } from '../../../widgets/header'
 import { TrustRow } from '../../../widgets/hero'
@@ -16,6 +17,7 @@ import { TariffCards } from '../../../widgets/pricing'
 import { Reviews } from '../../../widgets/reviews'
 import { faq, situations, whoItems } from '../model/pageContent'
 import { cta } from '../model/cta'
+import { ProfitCalculator } from './ProfitCalculator'
 import { Process } from './Process'
 
 const TITLE = 'Реклама для юристов по банкротству в Яндекс Директе, Габулян Тигран'
@@ -33,12 +35,12 @@ function Hero() {
         <div className="hero__text">
           <h1 className="hero__headline">Помогаю юристам по банкротству настроить поток заявок из Яндекса</h1>
           <p className="hero__lead">
-              Получайте клиентов из Яндекса уже через 8 рабочих дней. Рекламный кабинет будет вашим и вы видите, сколько стоит каждая заявка.
+              Если сайт уже есть, запущу рекламу примерно за 8 рабочих дней. В вашем кабинете будет видно, сколько стоит каждая заявка.
           </p>
           <div className="hero__cta">
             <CtaButton {...cta('s-bankrotstvo-hero')} label="Получить бесплатный разбор" className="btn--wrap" />
-            <p className="hero__help">Бесплатно. Отвечу в течение 30 минут.</p>
-            <TrustRow />
+            <p className="hero__help">Отвечу в течение 30 минут.</p>
+            <TrustRow compact />
           </div>
         </div>
         <picture>
@@ -97,10 +99,19 @@ const legalCase = cases.find((item) => item.id === 'legal')
 function CasesBlock() {
   return (
     <Section id="cases" containerClassName="stack">
-      <h2 className="section-heading">Кейсы в юридической нише</h2>
-      <div className="case-preview-grid">
-        <CasePreviewCard {...legalCase} />
-        <CasePreviewCard {...caseEmobil} />
+      <h2 className="section-heading">Результаты рекламных кампаний</h2>
+      <div className="bfl-cases">
+        {[
+          [legalCase, 'Более 3 млн ₽', 'выручки от трех клиентов'],
+          [caseEmobil, 'Более 300 000 ₽', 'общая сумма заявок на установку станций'],
+        ].map(([project, amount, description]) => (
+          <Link className="bfl-case" key={project.id} to={`/cases/${project.slug}?from=bankrotstvo`}>
+            <h3>{project.title}</h3>
+            <strong>{amount}</strong>
+            <p>{description}</p>
+            <span>Посмотреть кейс <span aria-hidden="true">→</span></span>
+          </Link>
+        ))}
       </div>
     </Section>
   )
@@ -111,7 +122,7 @@ const tariffHref = () => '/bankrotstvo#audit'
 function Price() {
   return (
     <Section id="prices" containerClassName="stack">
-      <h2 className="section-heading">Сколько стоит</h2>
+      <h2 className="section-heading">Стоимость сайта и рекламы</h2>
       <TariffCards tariffs={homeTariffs} getHref={tariffHref} sourcePrefix="s-bankrotstvo-tariff" />
       <div className="tariffs-foot">
         <p className="tariffs-foot__budget">Рекламный бюджет оплачиваете отдельно, на свой кабинет.</p>
@@ -144,7 +155,7 @@ export function BankrotstvoPage() {
     <>
       <Seo fullTitleText={TITLE} description={DESCRIPTION} path="/bankrotstvo" />
       <div className="bankrotstvo-page">
-        <Header />
+        <Header><PageNav /></Header>
         <main>
           <Hero />
           <Audit
@@ -156,11 +167,12 @@ export function BankrotstvoPage() {
               lead: 'Бесплатно рассчитаю приемлемую стоимость заявки и ориентир по бюджету на данных Яндекса.',
             }}
           />
-          <Reviews id="reviews" />
-          <CasesBlock />
           <Situations />
-          <Price />
+          <CasesBlock />
+          <Reviews id="reviews" compact />
+          <ProfitCalculator />
           <Process />
+          <Price />
           <Who />
           <Faq />
           <Audit

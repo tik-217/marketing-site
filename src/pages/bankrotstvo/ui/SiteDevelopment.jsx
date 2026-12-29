@@ -20,15 +20,14 @@ export function SiteDevelopment({ scenario }) {
           {steps.map(({ id: stepId, label }, index) => <option key={stepId} value={stepId}>{index + 1} из {steps.length} · {label}</option>)}
         </select>
         <div className="bfl-work__sample" aria-live="polite">
-          <h3>{title}</h3>
+          <h4>{title}</h4>
           {description && <p>{description}</p>}
           <DevelopmentExample id={id} key={scenario.id} scenario={scenario} />
         </div>
       </div>
       <div className="bfl-site__result">
-        <h3>Что вы получите</h3>
-        <p>Собственный сайт. Плюс связка с CRM.</p>
-        <p>Сайт и домен остаются у вас. Передаю доступы к сайту и Метрике, материалы анализа, прототип и дизайн-макет.</p>
+        <h4>Что вы получите</h4>
+        <p>Собственный сайт плюс связка с CRM. Все макеты, дизайн и тексты остаются у вас.</p>
       </div>
     </>
   )

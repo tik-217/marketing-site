@@ -14,25 +14,32 @@ function Journey({ scenario }) {
   return (
     <figure className="bfl-journey" aria-label="Два пути от объявления в Яндексе до заявки в CRM">
       <div className="bfl-journey__start">
-        <h4>Клиент переходит из Яндекса на сайт</h4>
-        <p>{scenario.title}</p>
+        <h4>Клиент переходит из Яндекса</h4>
       </div>
       <FlowLines path="M50 0V12 M25 32V12H75V32" />
       <div className="bfl-journey__paths">
-        <div>
-          <h4>Готов к разговору</h4>
-          <p>Нажимает "{scenario.action}" на первом экране.</p>
+        <div className="bfl-journey__direct">
+          <div className="bfl-journey__node">
+            <h4>Готов к разговору</h4>
+            <p>Сразу переходит к форме на первом экране</p>
+          </div>
         </div>
+        <span className="bfl-journey__or">или</span>
         <div>
-          <h4>Хочет разобраться</h4>
-          <p>{scenario.beforeForm}</p>
+          <h4 className="bfl-journey__node">Хочет разобраться</h4>
+          <ol className="bfl-journey__steps">
+            {scenario.beforeForm.map((step) => (
+              <li className="bfl-journey__node" key={step}>{step}</li>
+            ))}
+            <li className="bfl-journey__node">Доходит до формы внизу страницы</li>
+          </ol>
         </div>
       </div>
       <FlowLines path="M25 0V14H75V0 M50 14V32" />
       <div className="bfl-journey__form">
         <h4>Клиент заполняет форму</h4>
         <dl>
-          <dt>{scenario.question}</dt>
+          <dt>{scenario.id === 'cost' ? 'Сумма задолженности' : scenario.question}</dt>
           <dd>{scenario.exampleAnswer}</dd>
           <dt>Телефон для связи</dt>
           <dd>{examplePhone}</dd>
@@ -41,7 +48,6 @@ function Journey({ scenario }) {
       <FlowLines path="M50 0V32" />
       <div className="bfl-journey__result">
         <h4>Новая заявка в CRM</h4>
-        <p>Вы видите телефон, ответ клиента и группу объявлений "{scenario.label}".</p>
       </div>
     </figure>
   )
@@ -66,9 +72,9 @@ function BlockSketch({ type }) {
 
 function Prototype({ scenario }) {
   const blocks = [
-    ['Первый экран', scenario.title, 'hero'],
+    ['Первый экран', null, 'hero'],
     ...scenario.sections,
-    ['Форма заявки', scenario.question + ' Ниже поле для телефона и кнопка "' + scenario.action + '".', 'form'],
+    ['Форма заявки', null, 'form'],
   ]
 
   return (
@@ -78,7 +84,7 @@ function Prototype({ scenario }) {
           <div className="bfl-wire__sketch"><BlockSketch type={type} /></div>
           <div className="bfl-wire__copy">
             <strong>{title}</strong>
-            <p>{text}</p>
+            {text && <p>{text}</p>}
           </div>
         </li>
       ))}

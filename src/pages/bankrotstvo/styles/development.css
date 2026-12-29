@@ -66,9 +66,9 @@
   overflow-wrap: anywhere;
 }
 
-.bfl-work h3,
-.bfl-site__result h3,
-.bfl-launch h3 {
+.bfl-work h4,
+.bfl-site__result h4,
+.bfl-launch h4 {
   font-size: var(--text-card-title);
 }
 

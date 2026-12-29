@@ -2,7 +2,7 @@ export function StageHeading({ stage, title, children }) {
   return (
     <header className="bfl-method-intro">
       <span className="bfl-stage">{stage}</span>
-      <h2 className="section-heading">{title}</h2>
+      <h3>{title}</h3>
       {children && <p>{children}</p>}
     </header>
   )
