@@ -4,11 +4,12 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 function fail(int $status): never { http_response_code($status); echo '{"ok":false}'; exit; }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') fail(405);
-if (isset($_SERVER['HTTP_ORIGIN'])) {
-    $origin = parse_url($_SERVER['HTTP_ORIGIN']);
-    $host = $_SERVER['HTTP_HOST'] ?? '';
-    if (!$origin || ($origin['scheme'] ?? '') !== 'https' || ($origin['host'] ?? '') !== $host) fail(403);
-}
+// Браузерные заявки принимаем только с основного HTTPS-сайта.
+if (($_SERVER['HTTP_ORIGIN'] ?? '') !== 'https://gabulyan-tigran.ru'
+    || !in_array(strtolower($_SERVER['HTTP_HOST'] ?? ''), ['gabulyan-tigran.ru', 'gabulyan-tigran.ru:443'], true)
+    || (isset($_SERVER['HTTP_SEC_FETCH_SITE']) && $_SERVER['HTTP_SEC_FETCH_SITE'] !== 'same-origin')) fail(403);
+$mediaType = trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '', 2)[0]);
+if (strcasecmp($mediaType, 'application/json') !== 0) fail(415);
 if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 8192) fail(413);
 $input = json_decode(file_get_contents('php://input'), true);
 // Принимаем только формат действующей формы, включая уже открытые вкладки.
