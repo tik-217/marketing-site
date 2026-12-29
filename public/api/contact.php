@@ -11,8 +11,31 @@ if (isset($_SERVER['HTTP_ORIGIN'])) {
 }
 if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 8192) fail(413);
 $input = json_decode(file_get_contents('php://input'), true);
-$text = is_array($input) ? ($input['text'] ?? null) : null;
-if (!is_string($text) || trim($text) === '' || strlen($text) > 4000) fail(400);
+// Принимаем только формат действующей формы, включая уже открытые вкладки.
+if (!is_array($input) || array_keys($input) !== ['text'] || !is_string($input['text'])) fail(400);
+$lines = explode("\n", $input['text']);
+if (array_shift($lines) !== 'Новая заявка с сайта') fail(400);
+$phoneLine = array_pop($lines);
+if (!is_string($phoneLine) || !preg_match('/\AТелефон: (\+?[0-9().\h-]{10,64})\z/u', $phoneLine, $match)) fail(400);
+$digits = preg_replace('/[^0-9]/', '', $match[1]);
+if (strlen($digits) < 10 || strlen($digits) > 15) fail(400);
+
+$message = ['Новая заявка с сайта'];
+if (isset($lines[0]) && str_starts_with($lines[0], 'Страница: ')) {
+    $path = rtrim(substr(array_shift($lines), strlen('Страница: ')), '/') ?: '/';
+    $pages = ['/', '/bankrotstvo', '/audit', '/privacy', '/cases',
+        '/cases/legalizaciya-kommercheskih-obektov', '/cases/zaryadnye-stancii-dlya-elektromobiley'];
+    // Не пересылаем произвольные пути или идентификаторы отчетов.
+    $message[] = 'Страница: ' . (in_array($path, $pages, true) ? $path : 'Другая страница');
+}
+if ($lines) {
+    $topics = ['Тема: Обсудить поисковые запросы', 'Тема: Получить бесплатный разбор',
+        'Тема: Получить бесплатный расчет', 'Тема: Обсудить сайт и рекламу'];
+    if (count($lines) !== 1 || !in_array($lines[0], $topics, true)) fail(400);
+    $message[] = $lines[0];
+}
+$message[] = 'Телефон: ' . (str_starts_with($match[1], '+') ? '+' : '') . $digits;
+$text = implode("\n", $message);
 $configFile = __DIR__ . '/contact-config.php';
 if (!is_file($configFile)) fail(503);
 $config = require $configFile;
