@@ -74,21 +74,28 @@ function Situations() {
   )
 }
 
-/** Тот же блок и те же классы, что "Со мной вы работаете напрямую" на главной: видео слева, справа заголовок и список. */
 function Who() {
   return (
-    <Section id="who" containerClassName="about">
+    <Section id="who" containerClassName="about bfl-profile">
       <div className="about__body">
-        <h2 className="section-heading">Со мной вы работаете напрямую, без менеджера между нами</h2>
-        <ul className="about__list">
-          {whoItems.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <header>
+          <h2 className="section-heading">Тигран Габулян</h2>
+          <p>Маркетолог для юридических компаний</p>
+        </header>
+        <p>Я изучал право, потом работал в разработке. Сейчас оба навыка помогают мне делать рекламу для юристов по банкротству.</p>
+        <p>Сначала я разбираю с юристом, о чем клиенты спрашивают на первой консультации. Из этих вопросов собираю темы для объявлений и сам разрабатываю страницы сайта под каждую тему.</p>
       </div>
       <div className="about__video">
         <LoopVideo className="about__video-el" />
       </div>
+      <ul className="bfl-profile__facts">
+        {whoItems.map(([title, detail]) => (
+          <li key={title}>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+          </li>
+        ))}
+      </ul>
     </Section>
   )
 }

@@ -228,3 +228,25 @@
   }
   .bankrotstvo-page .review-card { flex: 0 0 90%; scroll-snap-align: start; }
 }
+
+.bfl-profile { align-items: center; }
+.bfl-profile header p { margin-top: 8px; color: var(--link); font-weight: 600; }
+.bfl-profile .about__body > p { max-width: 62ch; }
+.bfl-profile .about__video { aspect-ratio: 4 / 5; }
+.bfl-profile .about__video-el { object-position: center 30%; }
+.bfl-profile__facts {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+@media (max-width: 860px) {
+  .bfl-profile__facts { grid-template-columns: 1fr; gap: 12px; }
+}
+.bfl-profile__facts li {
+  padding: 16px 20px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+}
+.bfl-profile__facts h3 { font-size: var(--text-body); }
+.bfl-profile__facts p { margin-top: 4px; color: var(--text-secondary); line-height: 1.5; }
