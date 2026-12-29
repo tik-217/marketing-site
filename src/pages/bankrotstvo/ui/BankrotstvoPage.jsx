@@ -16,6 +16,7 @@ import { TariffCards } from '../../../widgets/pricing'
 import { Reviews } from '../../../widgets/reviews'
 import { faq, situations, whoItems } from '../model/pageContent'
 import { cta } from '../model/cta'
+import { ProfitCalculator } from './ProfitCalculator'
 import { Process } from './Process'
 
 const TITLE = 'Реклама для юристов по банкротству в Яндекс Директе, Габулян Тигран'
@@ -156,11 +157,12 @@ export function BankrotstvoPage() {
               lead: 'Бесплатно рассчитаю приемлемую стоимость заявки и ориентир по бюджету на данных Яндекса.',
             }}
           />
-          <Reviews id="reviews" />
           <CasesBlock />
+          <Reviews id="reviews" />
           <Situations />
-          <Price />
+          <ProfitCalculator />
           <Process />
+          <Price />
           <Who />
           <Faq />
           <Audit

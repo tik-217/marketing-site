@@ -98,3 +98,15 @@ test('у каждого этапа одна кнопка с темой заяв�
     assert.ok(attrs.includes(`data-dialog-title="${label}"`))
   })
 })
+
+test('калькулятор стоит перед методологией, тарифы после нее', () => {
+  const markers = ['id="audit"', 'id="cases"', 'id="reviews"', 'bfl-reasons', 'id="calculator"',
+    'id="steps"', 'Этап 6', 'id="prices"', 'id="who"', 'id="faq"', 'id="region-budget"']
+  let previous = -1
+  for (const marker of markers) {
+    const index = page.indexOf(marker)
+    assert.ok(index > previous, marker)
+    previous = index
+  }
+  assert.ok(page.includes('data-cta="bankrotstvo-calculator"'))
+})
